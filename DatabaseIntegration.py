@@ -15,7 +15,7 @@ Base= declarative_base()
 class Student(Base):
     __tablename__="student"
 
-    ID=Column(Integer ,primary_key=True)
+    ID=Column(Integer ,primary_key=True)    
     NAME =Column(String)
     AGE =Column(Integer)
 
@@ -37,7 +37,7 @@ def get_db():
 # creating a api to check db session
 @app.get("/")
 def show(db:session=Depends(get_db)):
-    return {
+    return {"db":db,
         "message": "Database Session created",
         "Status":"Success"
     }
